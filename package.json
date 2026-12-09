@@ -1,7 +1,9 @@
 {
   "private": true,
   "scripts": {
-    "build": "esbuild js/main.js js/checkout.js --bundle --format=iife --outdir=js/dist"
+    "build": "npm run build:js && npm run build:css",
+    "build:js": "esbuild js/main.js js/checkout.js --bundle --minify --format=iife --outdir=js/dist",
+    "build:css": "esbuild css/main.css --bundle --minify --external:*.woff2 --outfile=css/styles.min.css"
   },
   "devDependencies": {
     "esbuild": "0.25.12"

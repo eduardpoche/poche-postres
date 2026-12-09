@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Finalizar pedido | Poche's Postres</title>
+  <meta name="description" content="Finaliza tu pedido de Poche's Postres: revisa tu carrito, elige entrega o recogida y confírmalo por WhatsApp.">
   <meta name="theme-color" content="#b17eb4">
   <link rel="icon" href="img/favicon.png" type="image/png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Fuentes propias: ver css/fonts.css e index.html -->
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/chewy-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/sections.css">
+  <!-- Todos los estilos en un solo archivo minificado (se genera con npm run build) -->
+  <link rel="stylesheet" href="css/styles.min.css">
 
   <script defer src="js/dist/checkout.js"></script>
 </head>
@@ -22,7 +22,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.html" class="logo" aria-label="Poche's Postres, volver a la tienda">
-        <img class="logo__img" src="img/logo.png" alt="" width="56" height="56">
+        <img class="logo__img" src="img/logo-112.webp" alt="" width="56" height="56">
         <span class="logo__text">Poché's <strong>Postres</strong></span>
       </a>
       <a href="index.html#menu" class="btn btn--ghost btn--sm">← Seguir comprando</a>

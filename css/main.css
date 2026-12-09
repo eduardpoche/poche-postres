@@ -1,0 +1,13 @@
+/* ============================================================================
+   PUNTO DE ENTRADA DE LOS ESTILOS
+   Este archivo NO se carga directamente en el HTML: `npm run build` lo usa
+   para unir todos los CSS en uno solo y minificado → css/styles.min.css.
+   Un solo archivo pequeño = una sola descarga = la página se dibuja antes.
+   El orden importa (de lo general a lo específico).
+   ========================================================================== */
+
+@import './fonts.css';
+@import './variables.css';
+@import './base.css';
+@import './components.css';
+@import './sections.css';

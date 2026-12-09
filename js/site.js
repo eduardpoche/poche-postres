@@ -84,7 +84,9 @@ export function initNav() {
 
   if (header) {
     const onScroll = () => header.classList.toggle('site-header--scrolled', window.scrollY > 10);
-    onScroll();
+    // Leer scrollY justo al cargar obliga al navegador a calcular el diseño
+    // antes de tiempo ("forced reflow"). Esperamos al siguiente fotograma.
+    requestAnimationFrame(onScroll);
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 }

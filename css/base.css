@@ -130,6 +130,11 @@ button {
 
 .section {
   padding-block: var(--space-section);
+  /* Rendimiento: el navegador no calcula ni dibuja una sección hasta que
+     está cerca de la pantalla. 900px es un alto estimado mientras tanto
+     ("auto" hace que luego recuerde el alto real). */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 .section--tinted {

@@ -72,11 +72,13 @@ export function cartSuggestionsHTML(cartItems) {
 
 /* ----------------------------- Combos ------------------------------ */
 
+// El nombre del botón de la foto va en texto oculto (no en aria-label) para que
+// incluya también el texto visible de los badges (regla de accesibilidad).
 function comboCardHTML(combo) {
   return `
     <article class="combo-card combo-card--${combo.color}">
-      <button type="button" class="combo-card__media" data-action="open" data-id="${combo.id}"
-              aria-label="Ver detalles de ${escapeHTML(combo.name)}">
+      <button type="button" class="combo-card__media" data-action="open" data-id="${combo.id}">
+        <span class="visually-hidden">Ver detalles de ${escapeHTML(combo.name)}</span>
         ${thumbHTML(combo)}
         ${badgesHTML(combo)}
       </button>

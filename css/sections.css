@@ -265,6 +265,8 @@
   background: linear-gradient(135deg, var(--color-pink), var(--color-lilac) 55%, var(--color-cream));
   border-radius: 42% 58% 63% 37% / 45% 38% 62% 55%;
   box-shadow: var(--shadow-lg);
+  /* Solo se anima "transform": la tarjeta gráfica lo hace sin redibujar.
+     (Animar border-radius obligaba a repintar la mancha en cada fotograma.) */
   animation: blob 12s ease-in-out infinite alternate;
 }
 
@@ -321,8 +323,7 @@
 
 @keyframes blob {
   to {
-    border-radius: 58% 42% 38% 62% / 55% 62% 38% 45%;
-    transform: rotate(8deg);
+    transform: rotate(8deg) scale(1.04);
   }
 }
 
@@ -1135,10 +1136,22 @@
   background: var(--color-whatsapp);
   border-radius: 50%;
   box-shadow: var(--shadow-lg);
-  animation: pulse 2s infinite;
   transition:
     transform var(--transition),
     bottom var(--transition);
+}
+
+/* El "latido" es un círculo detrás del botón que crece y se desvanece.
+   Se anima con transform + opacity (baratos) en vez de box-shadow, que
+   obligaba al navegador a repintar en cada fotograma. */
+.wa-float::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-whatsapp);
+  border-radius: inherit;
+  animation: pulse 2s infinite;
 }
 
 .wa-float:hover {

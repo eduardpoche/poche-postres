@@ -12,7 +12,7 @@ Los pedidos se arman en la página (carrito + datos del cliente) y se envían po
 Abre `index.html` con doble clic. Las páginas usan versiones compiladas de los módulos
 JavaScript para que funcionen también con `file://`.
 
-Después de editar cualquier archivo de `js/` (incluidos `config.js` y `products.js`),
+Después de editar cualquier archivo de `js/` o `css/` (incluidos `config.js` y `products.js`),
 regenera las versiones compiladas con Node.js:
 
 1. Ejecuta `npm install` una vez en la carpeta del proyecto.
@@ -31,6 +31,9 @@ poche-postres/
 ├── index.html          Página principal (todas las secciones)
 ├── checkout.html       Formulario de datos del pedido → WhatsApp
 ├── css/
+│   ├── main.css        Une todos los CSS (lo usa npm run build)
+│   ├── styles.min.css  CSS final minificado que carga la página (generado, no editar)
+│   ├── fonts.css       Fuentes propias (@font-face → carpeta fonts/)
 │   ├── variables.css   🎨 Colores, fuentes, tamaños (edita aquí el look)
 │   ├── base.css        Reset, tipografía y utilidades
 │   ├── components.css  Botones, tarjetas, modal, carrito, chat, formularios

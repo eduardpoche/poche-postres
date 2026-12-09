@@ -15,16 +15,15 @@
 
   <link rel="icon" href="img/favicon.png" type="image/png">
 
-  <!-- Fuentes de Google: Chewy (la del logo), Fredoka (subtítulos) y Nunito (texto) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Fuentes propias (css/fonts.css). "preload" las pide desde ya, sin
+       esperar a leer el CSS: Chewy (logo), Fredoka (subtítulos), Nunito (texto) -->
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/chewy-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Estilos: el orden importa (de lo general a lo específico) -->
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/sections.css">
+  <!-- Todos los estilos en un solo archivo minificado. Se genera con
+       `npm run build` a partir de css/main.css (edita los CSS de siempre). -->
+  <link rel="stylesheet" href="css/styles.min.css">
 
   <script defer src="js/dist/main.js"></script>
 </head>
@@ -40,7 +39,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="#inicio" class="logo" aria-label="Poche's Postres, ir al inicio">
-        <img class="logo__img" src="img/logo.png" alt="" width="56" height="56">
+        <img class="logo__img" src="img/logo-112.webp" alt="" width="56" height="56">
         <span class="logo__text">Poché's <strong>Postres</strong></span>
       </a>
 
@@ -92,9 +91,9 @@
 
         <div class="hero__art">
           <div class="hero__blob" aria-hidden="true"></div>
-          <img class="hero__photo" src="img/products/mini-dona-rosa.webp"
+          <img class="hero__photo" src="img/products/mini-dona-rosa.webp" fetchpriority="high"
                alt="Plato de mini donas con glaseado rosa y chispas de colores" width="800" height="800">
-          <img class="hero__logo" src="img/logo.png" alt="" width="566" height="568">
+          <img class="hero__logo" src="img/logo-340.webp" alt="" width="340" height="341">
           <p class="hero__sticker" aria-hidden="true"><strong>RD$10</strong><span>c/u desde 15</span></p>
         </div>
       </div>
@@ -279,7 +278,7 @@
     <section id="nosotros" class="section" aria-labelledby="nosotros-title">
       <div class="container about">
         <figure class="about__art" data-reveal>
-          <img src="img/brand/fundadoras-cocina.webp" loading="lazy" width="1200" height="675"
+          <img src="img/brand/fundadoras-cocina.webp" loading="lazy" width="1000" height="563"
                alt="Ilustración de Carla, Ayleen y Crystal preparando postres en la cocina">
         </figure>
         <div class="about__text" data-reveal>
@@ -404,7 +403,7 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div>
-        <p class="logo logo--footer"><img class="logo__img" src="img/logo.png" alt="" width="56" height="56">
+        <p class="logo logo--footer"><img class="logo__img" src="img/logo-112.webp" alt="" width="56" height="56">
         <span class="logo__text">Poché's <strong>Postres</strong></span></p>
         <p class="site-footer__slogan">Mini donas para enamorarte. Hechas con amor en R.D.</p>
       </div>

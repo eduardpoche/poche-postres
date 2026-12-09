@@ -23,9 +23,9 @@
   /* --- Colores de uso (qué color va en qué lugar) --- */
   --color-primary: #d62f6c; /* Rosa intenso de los volantes (contraste AA con texto blanco) */
   --color-primary-dark: #a91f52;
-  --color-whatsapp: #1fa855;
-  --color-whatsapp-dark: #178a45;
-  --color-flash: #e5285f;
+  --color-whatsapp: #15803d; /* Verde algo más oscuro que el oficial: texto blanco legible (contraste 5:1) */
+  --color-whatsapp-dark: #106330;
+  --color-flash: #dc2456; /* Contraste 4.7:1 con texto blanco (mínimo AA: 4.5) */
 
   --color-text: #432818; /* Chocolate del logo */
   --color-text-soft: #73554a;
@@ -33,7 +33,7 @@
   --color-surface: #ffffff;
   --color-border: #f1dfd8;
   --color-focus: #6b2fb3;
-  --color-success: #138a5e;
+  --color-success: #117a53;
   --color-error: #c81e4a;
 
   /* --- Tipografía --- */

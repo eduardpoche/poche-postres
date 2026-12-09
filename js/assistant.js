@@ -193,5 +193,18 @@ export function initAssistant() {
   if (!log || !optionsEl || !resultsEl) return;
 
   optionsEl.addEventListener('click', onOptionClick);
-  start();
+
+  // Rendimiento: la conversación arranca cuando el cliente se acerca a la
+  // sección (no al cargar la página). Así no hacemos trabajo que nadie ve
+  // y Pochi "empieza a escribir" justo cuando el cliente llega.
+  if (!('IntersectionObserver' in window)) return start();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      start();
+    },
+    { rootMargin: '200px' },
+  );
+  observer.observe(log);
 }

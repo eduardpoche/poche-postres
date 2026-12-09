@@ -1136,10 +1136,12 @@ dialog::backdrop {
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(31 168 85 / 0.55);
+    opacity: 0.55;
+    transform: scale(1);
   }
   100% {
-    box-shadow: 0 0 0 18px rgb(31 168 85 / 0);
+    opacity: 0;
+    transform: scale(1.6);
   }
 }
 

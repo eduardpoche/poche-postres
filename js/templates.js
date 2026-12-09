@@ -92,14 +92,16 @@ export function askLinkHTML(item, { label = '💬', className = 'btn btn--ghost 
  * Tarjeta completa de producto (catálogo, asistente, recomendaciones).
  * @param {object} item
  * @param {{reason?: string}} [options] reason = texto "por qué te lo recomendamos"
+ * El nombre del botón de la foto va en texto oculto (no en aria-label) para
+ * que incluya también el texto visible de los badges (regla de accesibilidad).
  */
 export function productCardHTML(item, { reason = '' } = {}) {
   const flash = getFlashSaleState();
   const servings = item.servings > 1 ? ` · ${item.servings} porciones` : '';
   return `
     <article class="product-card">
-      <button type="button" class="product-card__media" data-action="open" data-id="${item.id}"
-              aria-label="Ver detalles de ${escapeHTML(item.name)}">
+      <button type="button" class="product-card__media" data-action="open" data-id="${item.id}">
+        <span class="visually-hidden">Ver detalles de ${escapeHTML(item.name)}</span>
         ${thumbHTML(item)}
         ${badgesHTML(item, flash)}
       </button>
