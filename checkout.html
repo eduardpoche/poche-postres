@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar pedido | Poche's Postres</title>
+  <meta name="theme-color" content="#b17eb4">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <script defer src="js/dist/checkout.js"></script>
+</head>
+<body class="checkout-page">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="logo" aria-label="Poche's Postres, volver a la tienda">
+        <img class="logo__img" src="img/logo.png" alt="" width="56" height="56">
+        <span class="logo__text">Poché's <strong>Postres</strong></span>
+      </a>
+      <a href="index.html#menu" class="btn btn--ghost btn--sm">← Seguir comprando</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <header class="section__header">
+        <p class="eyebrow">Último paso</p>
+        <h1 class="section__title">Finaliza tu pedido</h1>
+        <p class="section__lead">
+          Completa tus datos y te llevaremos a WhatsApp con tu pedido ya escrito.
+          Solo tienes que enviarlo y te confirmamos. 💬
+        </p>
+        <ol class="steps" aria-label="Pasos de la compra">
+          <li class="steps__item steps__item--done">Carrito</li>
+          <li class="steps__item steps__item--current" aria-current="step">Tus datos</li>
+          <li class="steps__item">Confirmar por WhatsApp</li>
+        </ol>
+      </header>
+
+      <!-- Carrito vacío -->
+      <div id="checkout-empty" class="cart-empty card" hidden>
+        <p class="cart-empty__emoji" aria-hidden="true">🛒</p>
+        <h2>Tu carrito está vacío</h2>
+        <p>Agrega algunos postres antes de finalizar tu pedido.</p>
+        <a href="index.html#menu" class="btn btn--primary">Ver el menú</a>
+      </div>
+
+      <!-- Formulario + resumen -->
+      <div id="checkout-layout" class="checkout">
+        <form id="checkout-form" class="card checkout__form" novalidate>
+          <fieldset class="form-section">
+            <legend>1. Tus datos</legend>
+            <div class="field">
+              <label for="name">Nombre completo *</label>
+              <input id="name" name="name" type="text" autocomplete="name" required minlength="3"
+                     data-error-required="Escribe tu nombre para saber a quién entregar.">
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Teléfono / WhatsApp *</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required
+                     placeholder="809-000-0000" pattern="[0-9\s\(\)\+\-]{10,}"
+                     data-error-required="Necesitamos tu teléfono para confirmar el pedido."
+                     data-error-pattern="Escribe un teléfono válido de 10 dígitos, ej. 809-000-0000.">
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>2. Entrega</legend>
+            <div class="option-grid">
+              <label class="option-card">
+                <input type="radio" name="deliveryMethod" value="delivery" checked>
+                <span>🛵 Delivery a domicilio</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="deliveryMethod" value="pickup">
+                <span>🏠 Recoger en el local</span>
+              </label>
+            </div>
+            <div class="field" id="address-field">
+              <label for="address">Dirección de entrega *</label>
+              <textarea id="address" name="address" rows="2" autocomplete="street-address"
+                        placeholder="Calle, número, sector y referencia"
+                        data-error-required="Escribe la dirección para el delivery."></textarea>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="date">Fecha *</label>
+                <input id="date" name="date" type="date" required
+                       data-error-required="Elige la fecha de entrega o recogida.">
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="timeSlot">Horario *</label>
+                <select id="timeSlot" name="timeSlot" required data-error-required="Elige un horario.">
+                  <option value="">Selecciona…</option>
+                </select>
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+            </div>
+            <p class="note">🎉 Combos Compartir Dulce y El Banquetazo: pedir con 24 horas de anticipación.</p>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>3. Forma de pago</legend>
+            <div id="payment-options" class="option-grid"></div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>4. Notas y cupón (opcional)</legend>
+            <div class="field">
+              <label for="notes">Sabores preferidos, dips o indicaciones</label>
+              <textarea id="notes" name="notes" rows="3" maxlength="300"
+                        placeholder="Ej.: dip de Nutella; mini donas mitad rosas y mitad de chocolate"></textarea>
+            </div>
+            <div class="field">
+              <label for="coupon">🎟️ Cupón "Etiqueta y Gana"</label>
+              <input id="coupon" name="coupon" type="text" maxlength="20" autocomplete="off"
+                     placeholder="Escribe tu código si tienes uno">
+              <p class="field__hint">Te lo validamos por WhatsApp y aplicamos el 15% de descuento.</p>
+            </div>
+            <div class="field field--check">
+              <label class="checkbox">
+                <input type="checkbox" name="terms" required
+                       data-error-required="Marca esta casilla para continuar.">
+                <span>Entiendo que mi pedido se confirma por WhatsApp según disponibilidad.</span>
+              </label>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn--whatsapp btn--lg btn--block">💬 Enviar pedido por WhatsApp</button>
+          <p class="note note--center">Se abrirá WhatsApp con tu pedido listo. ¡No se realiza ningún cobro en línea!</p>
+        </form>
+
+        <aside class="card checkout__summary" aria-labelledby="summary-title">
+          <h2 id="summary-title" class="checkout__summary-title">Resumen del pedido</h2>
+          <ul id="summary-lines" class="summary-lines"></ul>
+          <dl id="summary-totals" class="cart-totals"></dl>
+          <div class="checkout__help">
+            <p>¿Dudas? Escríbenos:</p>
+            <a data-href="whatsapp" data-wa-text="¡Hola! Tengo una duda sobre mi pedido.">💬 <span data-config="whatsappDisplay"></span></a>
+            <a data-href="email">✉️ <span data-config="email"></span></a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Confirmación -->
+      <div id="confirmation" class="card confirmation" tabindex="-1" hidden>
+        <p class="confirmation__emoji" aria-hidden="true">🎉</p>
+        <h2>¡Gracias, <span id="confirmation-name"></span>!</h2>
+        <p>
+          Abrimos WhatsApp con tu pedido. <strong>Recuerda presionar "Enviar"</strong>
+          en el chat para que lo recibamos. Te confirmaremos el total y la hora de entrega.
+        </p>
+        <div class="confirmation__actions">
+          <a id="confirmation-wa" class="btn btn--whatsapp" target="_blank" rel="noopener">💬 Abrir WhatsApp de nuevo</a>
+          <button id="confirmation-done" type="button" class="btn btn--primary">Listo, volver a la tienda</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--simple">
+    <p class="site-footer__copy">© <span data-year></span> Poche's Postres · <a data-href="email"><span data-config="email"></span></a></p>
+  </footer>
+</body>
+</html>

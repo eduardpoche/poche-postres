@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poche's Postres | Postres artesanales a domicilio</title>
+  <meta name="description" content="Poche's Postres: mini donas, churros artesanales y brownies fudge. Combos para compartir desde RD$150. Pide en línea y confirma por WhatsApp.">
+  <meta name="theme-color" content="#b17eb4">
+
+  <!-- Open Graph: cómo se ve el enlace al compartirlo en redes sociales -->
+  <meta property="og:title" content="Poche's Postres">
+  <meta property="og:description" content="Mini donas para enamorarte. ¡Pide por WhatsApp!">
+  <meta property="og:image" content="img/logo.png">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="img/favicon.png" type="image/png">
+
+  <!-- Fuentes de Google: Chewy (la del logo), Fredoka (subtítulos) y Nunito (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos: el orden importa (de lo general a lo específico) -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <script defer src="js/dist/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Saltar al menú de postres</a>
+
+  <!-- ============ BARRA DE ANUNCIO ============ -->
+  <div class="announcement">
+    🍩 Desde 15 mini donas: RD$10 c/u · 🛵 Envío GRATIS desde RD$1,000 · <a href="#oferta">⚡ Ver la oferta del día</a>
+  </div>
+
+  <!-- ============ ENCABEZADO ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#inicio" class="logo" aria-label="Poche's Postres, ir al inicio">
+        <img class="logo__img" src="img/logo.png" alt="" width="56" height="56">
+        <span class="logo__text">Poché's <strong>Postres</strong></span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <ul class="site-nav__list">
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#oferta">Oferta ⚡</a></li>
+          <li><a href="#combos">Combos</a></li>
+          <li><a href="#asistente">Asistente</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="cart-button" data-action="open-cart" aria-label="Abrir carrito">
+          <span aria-hidden="true">🛒</span>
+          <span class="cart-button__count" data-cart-count hidden>0</span>
+        </button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="inicio" class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Hecho a mano en R.D. 💖</p>
+          <h1 class="hero__title">Mini donas para <span class="highlight">enamorarte</span></h1>
+          <p class="hero__lead">
+            Mini donas, churros crujientes y brownies fudgy hechos con amor.
+            Arma tu caja, pide en línea en minutos y confirma por WhatsApp.
+          </p>
+          <div class="hero__actions">
+            <a href="#menu" class="btn btn--primary btn--lg">Ver el menú</a>
+            <a class="btn btn--whatsapp btn--lg" data-href="whatsapp"
+               data-wa-text="¡Hola, Poche's Postres! 👋 Quisiera hacer un pedido.">💬 Pedir por WhatsApp</a>
+          </div>
+          <ul class="hero__chips" aria-label="Beneficios">
+            <li>🍩 Mini donas desde RD$15</li>
+            <li>🛵 Delivery a domicilio</li>
+            <li>🎁 Combos para compartir</li>
+          </ul>
+        </div>
+
+        <div class="hero__art">
+          <div class="hero__blob" aria-hidden="true"></div>
+          <img class="hero__photo" src="img/products/mini-dona-rosa.webp"
+               alt="Plato de mini donas con glaseado rosa y chispas de colores" width="800" height="800">
+          <img class="hero__logo" src="img/logo.png" alt="" width="566" height="568">
+          <p class="hero__sticker" aria-hidden="true"><strong>RD$10</strong><span>c/u desde 15</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OFERTA FLASH (criterio 4) ============ -->
+    <!-- El contenido lo genera js/flash-sale.js con los datos de js/config.js -->
+    <section id="oferta" class="section section--flash" aria-labelledby="oferta-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <p class="eyebrow eyebrow--light">Venta flash</p>
+          <h2 id="oferta-title" class="section__title">¡Corre que se acaba! ⏳</h2>
+        </header>
+        <div id="flash-sale-root" aria-live="off"></div>
+      </div>
+    </section>
+
+    <!-- ============ MENÚ / CATÁLOGO (criterio 5) ============ -->
+    <section id="menu" class="section" aria-labelledby="menu-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <p class="eyebrow">Nuestro menú</p>
+          <h2 id="menu-title" class="section__title">Elige tu antojo</h2>
+          <p class="section__lead">Toca cualquier producto para ver ingredientes, presentación y con qué combina.</p>
+        </header>
+
+        <!-- Promoción por volumen (el precio se aplica solo en el carrito: ver js/pricing.js) -->
+        <aside class="promo-banner" data-reveal aria-label="Promoción por volumen">
+          <p class="promo-banner__big">15</p>
+          <div class="promo-banner__text">
+            <p class="promo-banner__title">¡Más mini, más felicidad!</p>
+            <p>A partir de <strong>15 mini donas</strong> (puedes mezclar sabores), cada una te sale a
+              <strong>RD$10</strong> en vez de RD$15. El descuento se aplica solo en tu carrito.</p>
+          </div>
+          <button type="button" class="btn btn--secondary" data-action="filter" data-id="donas">Ver mini donas</button>
+        </aside>
+
+        <div id="menu-filters" class="filters" role="group" aria-label="Filtrar por categoría"></div>
+        <div id="product-grid" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ COMBOS (criterio 3: venta cruzada) ============ -->
+    <section id="combos" class="section section--tinted" aria-labelledby="combos-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <p class="eyebrow">Para compartir</p>
+          <h2 id="combos-title" class="section__title">Nuestros combos 🎁</h2>
+          <p class="section__lead">
+            Mini donas, brownies y churros saben mejor juntos. Elige tu caja según la
+            ocasión: desde una degustación individual hasta el banquete de tu fiesta.
+          </p>
+        </header>
+        <div id="combos-grid" class="combos-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ ASISTENTE POCHI (tendencias: IA + conversacional) ============ -->
+    <section id="asistente" class="section" aria-labelledby="asistente-title">
+      <div class="container assistant">
+        <header class="assistant__intro" data-reveal>
+          <p class="eyebrow">Asistente inteligente</p>
+          <h2 id="asistente-title" class="section__title">¿No sabes qué pedir? Pregúntale a Pochi 🤖</h2>
+          <p class="section__lead">
+            Responde 3 preguntas rápidas y Pochi te recomienda los postres perfectos
+            para ti, según la ocasión, tu sabor favorito y cuántas personas son.
+          </p>
+          <p class="assistant__disclaimer">
+            Pochi es un asistente basado en reglas que simula una recomendación inteligente.
+          </p>
+        </header>
+
+        <div class="chat" data-reveal>
+          <div class="chat__header">
+            <span class="chat__avatar" aria-hidden="true">🤖</span>
+            <div>
+              <p class="chat__name">Pochi</p>
+              <p class="chat__status">● En línea</p>
+            </div>
+          </div>
+          <ol id="assistant-log" class="chat__log" aria-live="polite" aria-label="Conversación con Pochi"></ol>
+          <div id="assistant-options" class="chat__options"></div>
+        </div>
+      </div>
+      <div class="container">
+        <div id="assistant-results" class="product-grid product-grid--results" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ RECOMENDADO PARA TI (personalización) ============ -->
+    <section id="para-ti" class="section section--tinted-alt" aria-labelledby="para-ti-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <p class="eyebrow">Solo para ti</p>
+          <h2 id="para-ti-title" class="section__title">Recomendado para ti</h2>
+          <p id="para-ti-lead" class="section__lead"></p>
+        </header>
+        <div id="recommended-grid" class="product-grid"></div>
+        <div id="viewed-wrap" class="viewed" hidden>
+          <h3 class="viewed__title">👀 Vistos recientemente</h3>
+          <ul id="viewed-list" class="viewed__list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIOS ============ -->
+    <!-- Reseñas de ejemplo para el proyecto: reemplázalas por opiniones reales. -->
+    <section id="opiniones" class="section" aria-labelledby="opiniones-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <p class="eyebrow">Opiniones</p>
+          <h2 id="opiniones-title" class="section__title">Lo que dicen nuestros clientes 💬</h2>
+        </header>
+        <div class="testimonials">
+          <figure class="testimonial testimonial--pink" data-reveal>
+            <p class="testimonial__stars" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote>"Pedí El Banquetazo para el cumpleaños de mi hija y no sobró ni una mini dona. ¡Los niños se volvieron locos!"</blockquote>
+            <figcaption>— María J., Santo Domingo</figcaption>
+          </figure>
+          <figure class="testimonial testimonial--caramel" data-reveal>
+            <p class="testimonial__stars" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote>"Pedir por WhatsApp fue facilísimo y llegó a tiempo. Los churros con dulce de leche son mi perdición."</blockquote>
+            <figcaption>— Carlos R., Naco</figcaption>
+          </figure>
+          <figure class="testimonial testimonial--lilac" data-reveal>
+            <p class="testimonial__stars" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote>"El Cata-Pack es perfecto para probar de todo. El brownie es súper húmedo. ¡Ya voy por mi segundo pedido!"</blockquote>
+            <figcaption>— Ana P., Santo Domingo Este</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REDES SOCIALES ============ -->
+    <section id="redes" class="section section--tinted" aria-labelledby="redes-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <p class="eyebrow">Redes sociales</p>
+          <h2 id="redes-title" class="section__title">Síguenos en Instagram 📸</h2>
+          <p class="section__lead">
+            Publicamos primero las ventas flash y los combos nuevos en
+            <a data-href="instagram">@<span data-config="instagramHandle">poches.postres</span></a>.
+          </p>
+        </header>
+        <div class="insta-grid" data-reveal>
+          <a data-href="instagram" class="insta-tile"><img src="img/products/mini-dona-chocolate.webp" alt="Mini donas de chocolate con chispas" loading="lazy"></a>
+          <a data-href="instagram" class="insta-tile"><img src="img/products/churros.webp" alt="Churros con azúcar y canela" loading="lazy"></a>
+          <a data-href="instagram" class="insta-tile"><img src="img/products/mini-dona-rosa.webp" alt="Mini donas con glaseado rosa" loading="lazy"></a>
+          <a data-href="instagram" class="insta-tile"><img src="img/products/brownie.webp" alt="Brownies fudge" loading="lazy"></a>
+          <a data-href="instagram" class="insta-tile"><img src="img/products/dips.webp" alt="Dips de chocolate y dulce de leche" loading="lazy"></a>
+          <a data-href="instagram" class="insta-tile"><img src="img/products/mini-dona-azucar.webp" alt="Mini donas con azúcar glass" loading="lazy"></a>
+        </div>
+
+        <!-- Promoción de redes sociales: los clientes publican y etiquetan → publicidad gratis -->
+        <div class="social-promo" data-reveal>
+          <img class="social-promo__img" src="img/promos/etiqueta-y-gana.webp" loading="lazy"
+               alt="Volante Etiqueta y Gana: comparte tu foto y obtén 15% de descuento" width="700" height="1050">
+          <div class="social-promo__text">
+            <p class="eyebrow">Etiqueta y gana</p>
+            <h3 class="social-promo__title">Tu foto tiene premio 📸</h3>
+            <p>Comparte tu antojo y obtén un <strong>15% de descuento</strong> en tu próximo pedido web.</p>
+            <ol class="social-promo__steps">
+              <li><strong>Toma tu foto.</strong> Disfruta tu combo y toma la mejor foto.</li>
+              <li><strong>Etiquétanos.</strong> Súbela a tu historia o feed y menciona a <a data-href="instagram">@<span data-config="instagramHandle"></span></a>.</li>
+              <li><strong>Recibe tu cupón.</strong> Te enviamos un código único para tu próxima compra web.</li>
+            </ol>
+            <p class="social-promo__fine">Solo válido en pedidos web. Escribe tu código en el campo "Cupón" al finalizar el pedido.</p>
+          </div>
+        </div>
+        <div class="share">
+          <p class="share__text">¿Te gustó? ¡Compártenos!</p>
+          <div class="share__buttons">
+            <button type="button" class="btn btn--secondary" data-action="share">🔗 Compartir</button>
+            <a class="btn btn--whatsapp" href="https://api.whatsapp.com/send?text=%C2%A1Mira%20los%20postres%20de%20Poche's%20Postres!%20%F0%9F%A7%81" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn--instagram" data-href="instagram">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOSOTROS ============ -->
+    <section id="nosotros" class="section" aria-labelledby="nosotros-title">
+      <div class="container about">
+        <figure class="about__art" data-reveal>
+          <img src="img/brand/fundadoras-cocina.webp" loading="lazy" width="1200" height="675"
+               alt="Ilustración de Carla, Ayleen y Crystal preparando postres en la cocina">
+        </figure>
+        <div class="about__text" data-reveal>
+          <p class="eyebrow">Nuestra historia</p>
+          <h2 id="nosotros-title" class="section__title">De una tarde en el patio a tu mesa</h2>
+          <p>
+            Todo empezó en el patio de una casa, durante una tarde de novenario. Allí,
+            <strong>Carla, Crystal y Ayleen</strong> compartieron sus realidades. Entre el café
+            y los rezos, decidieron unirse y emprender con mini donas, un postre dulce y
+            querido por todos.
+          </p>
+          <p>
+            Combinando la necesidad económica de todas con las ganas de trabajar,
+            transformaron una conversación familiar en un negocio exitoso y productivo.
+          </p>
+          <figure class="about__team">
+            <img src="img/brand/fundadoras.webp" loading="lazy" width="900" height="505"
+                 alt="Ilustración de las tres fundadoras de Poche's Postres">
+            <figcaption>Carla, Ayleen y Crystal, fundadoras de Poche's Postres</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="container mvv">
+        <article class="mvv__card mvv__card--pink" data-reveal>
+          <h3>🎯 Misión</h3>
+          <p>Endulzar momentos con postres de alta calidad, combinando frescura y sabor.</p>
+        </article>
+        <article class="mvv__card mvv__card--lilac" data-reveal>
+          <h3>🔭 Visión</h3>
+          <p>Ser el referente en postres creativos e innovadores, expandiendo nuestro menú y presencia.</p>
+        </article>
+        <article class="mvv__card mvv__card--caramel" data-reveal>
+          <h3>💖 Valores</h3>
+          <ul class="mvv__values">
+            <li>Calidad</li><li>Innovación</li><li>Confianza</li><li>Respeto</li>
+            <li>Seguridad</li><li>Higiene</li><li>Limpieza</li><li>Trabajo en equipo</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO (criterio 5) ============ -->
+    <section id="contacto" class="section section--tinted-alt" aria-labelledby="contacto-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <p class="eyebrow">Contacto</p>
+          <h2 id="contacto-title" class="section__title">¿Hablamos? 💌</h2>
+          <p class="section__lead">Escríbenos por el medio que prefieras. Respondemos rápido.</p>
+        </header>
+
+        <div class="contact-grid">
+          <a class="contact-card contact-card--whatsapp" data-href="whatsapp"
+             data-wa-text="¡Hola, Poche's Postres! 👋 Tengo una pregunta.">
+            <span class="contact-card__icon" aria-hidden="true">💬</span>
+            <span class="contact-card__label">WhatsApp</span>
+            <span class="contact-card__value" data-config="whatsappDisplay"></span>
+            <span class="contact-card__cta">Escribir ahora →</span>
+          </a>
+          <a class="contact-card contact-card--email" data-href="email">
+            <span class="contact-card__icon" aria-hidden="true">✉️</span>
+            <span class="contact-card__label">Correo</span>
+            <span class="contact-card__value" data-config="email"></span>
+            <span class="contact-card__cta">Enviar correo →</span>
+          </a>
+          <a class="contact-card contact-card--instagram" data-href="instagram">
+            <span class="contact-card__icon" aria-hidden="true">📸</span>
+            <span class="contact-card__label">Instagram</span>
+            <span class="contact-card__value">@<span data-config="instagramHandle"></span></span>
+            <span class="contact-card__cta">Ver perfil →</span>
+          </a>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>🕒 Horario</h3>
+            <ul data-config-list="hours"></ul>
+          </div>
+          <div class="info-card">
+            <h3>📍 Zona de entrega</h3>
+            <p data-config="location"></p>
+            <p data-config="deliveryZone"></p>
+          </div>
+          <div class="info-card">
+            <h3>💳 Formas de pago</h3>
+            <ul data-config-list="paymentMethods"></ul>
+          </div>
+        </div>
+
+        <div class="faq">
+          <h3 class="faq__title">Preguntas frecuentes</h3>
+          <details>
+            <summary>¿Con cuánta anticipación debo pedir?</summary>
+            <p>Mini donas, churros, brownies y combos pequeños: el mismo día, según disponibilidad. Compartir Dulce y El Banquetazo: con 24 horas de anticipación.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se confirma mi pedido?</summary>
+            <p>Al finalizar tu compra se abre WhatsApp con tu pedido ya escrito. Solo tienes que enviarlo y te confirmamos disponibilidad, total y hora de entrega.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto cuesta el envío?</summary>
+            <p>El delivery cuesta RD$100 dentro de nuestra zona y es GRATIS en pedidos desde RD$1,000. También puedes recoger tu pedido sin costo.</p>
+          </details>
+          <details>
+            <summary>¿Cómo funciona el precio de RD$10 por mini dona?</summary>
+            <p>Cada mini dona cuesta RD$15. Si llevas 15 o más (puedes mezclar sabores), todas te salen a RD$10. El carrito aplica el descuento automáticamente.</p>
+          </details>
+          <details>
+            <summary>¿Puedo elegir los sabores de mi combo y los dips?</summary>
+            <p>¡Claro! Escribe tus sabores preferidos de mini donas y de dips (dulce de leche, ganache de chocolate oscuro o Nutella) en las notas al finalizar el pedido.</p>
+          </details>
+          <details>
+            <summary>¿Cómo uso mi cupón de "Etiqueta y Gana"?</summary>
+            <p>Escríbelo en el campo "Cupón" al finalizar tu pedido. Lo validamos por WhatsApp y te aplicamos el 15% de descuento.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <p class="logo logo--footer"><img class="logo__img" src="img/logo.png" alt="" width="56" height="56">
+        <span class="logo__text">Poché's <strong>Postres</strong></span></p>
+        <p class="site-footer__slogan">Mini donas para enamorarte. Hechas con amor en R.D.</p>
+      </div>
+      <nav aria-label="Enlaces del pie de página">
+        <ul class="site-footer__links">
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#oferta">Oferta del día</a></li>
+          <li><a href="#combos">Combos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__contact">
+        <a data-href="whatsapp">💬 <span data-config="whatsappDisplay"></span></a>
+        <a data-href="email">✉️ <span data-config="email"></span></a>
+        <a data-href="instagram">📸 @<span data-config="instagramHandle"></span></a>
+      </div>
+    </div>
+    <p class="site-footer__copy">© <span data-year></span> Poche's Postres · Proyecto de Técnicas de Ventas</p>
+  </footer>
+
+  <!-- ============ BOTONES FLOTANTES (comercio móvil y conversacional) ============ -->
+  <a class="wa-float" data-href="whatsapp" data-wa-text="¡Hola, Poche's Postres! 👋"
+     aria-label="Chatear por WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.9 1.5 5.9 1.5h.1c7 0 12.7-5.7 12.7-12.6 0-3.4-1.3-6.6-3.7-9A12.6 12.6 0 0 0 16 3Zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.2 9.8 10 5.1 16 5.1c2.8 0 5.5 1.1 7.5 3.1a10.4 10.4 0 0 1 3.1 7.4c0 5.8-4.8 10.6-10.6 10.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+  </a>
+
+  <button type="button" class="cart-fab" data-action="open-cart">
+    <span aria-hidden="true">🛒</span>
+    <span>Ver carrito (<span data-cart-count>0</span>) · <strong data-cart-total>RD$0</strong></span>
+  </button>
+
+  <!-- ============ MODAL DE PRODUCTO ============ -->
+  <!-- <dialog> es un elemento nativo para ventanas emergentes accesibles -->
+  <dialog id="product-modal" class="modal" aria-labelledby="product-modal-title">
+    <button type="button" class="modal__close" data-action="close-dialog" aria-label="Cerrar">✕</button>
+    <div id="product-modal-content"></div>
+  </dialog>
+
+  <!-- ============ CARRITO LATERAL ============ -->
+  <dialog id="cart-drawer" class="drawer" aria-labelledby="cart-title">
+    <div class="drawer__header">
+      <h2 id="cart-title" class="drawer__title">Tu carrito 🛒</h2>
+      <button type="button" class="modal__close modal__close--static" data-action="close-dialog" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div id="cart-body" class="drawer__body"></div>
+    <div id="cart-footer" class="drawer__footer" hidden></div>
+  </dialog>
+
+  <!-- popover="manual": los avisos se muestran en la "capa superior" del
+       navegador, así quedan visibles incluso encima del carrito o el modal -->
+  <div id="toast-region" class="toast-region" popover="manual" aria-live="polite"></div>
+</body>
+</html>

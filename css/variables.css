@@ -1,0 +1,73 @@
+/* ==========================================================================
+   variables.css — "Tokens" de diseño
+   --------------------------------------------------------------------------
+   Variables CSS (custom properties). Si cambias un color aquí, cambia en
+   TODA la página. Es el primer archivo a editar para cambiar el look.
+   Se usan así:  color: var(--color-pink);
+   ========================================================================== */
+
+:root {
+  /* --- Paleta de la marca (tomada del logo y los volantes de Canva) --- */
+  --color-pink: #fc939e; /* Cintas del logo */
+  --color-pink-soft: #ffe4e8;
+  --color-lilac: #b17eb4; /* Fondo morado del logo */
+  --color-lilac-soft: #f3e8f4;
+  --color-purple: #4a2381; /* Morado oscuro de los títulos de los volantes */
+  --color-caramel: #c98a5b; /* Dulce de leche / churros */
+  --color-caramel-soft: #fbeadc;
+  --color-cream: #f0dccf; /* Plato y anillos del logo */
+  --color-cream-soft: #fbf3ee;
+  --color-yellow: #ffc94d; /* Acento para precios y ofertas */
+  --color-yellow-soft: #fff3cf;
+
+  /* --- Colores de uso (qué color va en qué lugar) --- */
+  --color-primary: #d62f6c; /* Rosa intenso de los volantes (contraste AA con texto blanco) */
+  --color-primary-dark: #a91f52;
+  --color-whatsapp: #1fa855;
+  --color-whatsapp-dark: #178a45;
+  --color-flash: #e5285f;
+
+  --color-text: #432818; /* Chocolate del logo */
+  --color-text-soft: #73554a;
+  --color-bg: #fff8f6;
+  --color-surface: #ffffff;
+  --color-border: #f1dfd8;
+  --color-focus: #6b2fb3;
+  --color-success: #138a5e;
+  --color-error: #c81e4a;
+
+  /* --- Tipografía --- */
+  --font-display: 'Chewy', 'Fredoka', system-ui, sans-serif; /* La fuente del logo: títulos grandes */
+  --font-heading: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* --- Espaciado (escala de 4 en 4 px aprox.) --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-section: clamp(3.5rem, 8vw, 6rem);
+
+  /* --- Bordes redondeados --- */
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* --- Sombras (tonos cálidos en vez de negro) --- */
+  --shadow-sm: 0 2px 8px rgb(59 34 25 / 0.06);
+  --shadow: 0 10px 30px rgb(59 34 25 / 0.1);
+  --shadow-lg: 0 20px 50px rgb(59 34 25 / 0.18);
+  --shadow-pop: 0 6px 0 rgb(59 34 25 / 0.12);
+
+  /* --- Medidas --- */
+  --container: 1180px;
+  --header-h: 68px;
+
+  /* --- Animación --- */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition: 0.2s ease;
+}

@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild js/main.js js/checkout.js --bundle --format=iife --outdir=js/dist"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

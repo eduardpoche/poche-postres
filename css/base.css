@@ -1,0 +1,214 @@
+/* ==========================================================================
+   base.css — Reset y estilos generales
+   --------------------------------------------------------------------------
+   Normaliza cómo se ven los elementos en todos los navegadores y define la
+   tipografía y utilidades (contenedor, títulos de sección, etc.).
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Para que al ir a #menu el título no quede debajo del header fijo */
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Evita que la página se desplace detrás de un modal abierto */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+  /* Sin esto, el atributo height="" del HTML fija la altura aunque el ancho
+     se reduzca, y la imagen se deforma. "auto" conserva la proporción. */
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  color: var(--color-text);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Foco visible para quien navega con teclado (accesibilidad) */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* --- Utilidades ---------------------------------------------------------- */
+
+.container {
+  width: min(var(--container), 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* Oculta visualmente pero lo lee el lector de pantalla */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* --- Secciones ----------------------------------------------------------- */
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.section--tinted {
+  background:
+    radial-gradient(circle at 10% 10%, var(--color-pink-soft), transparent 40%),
+    radial-gradient(circle at 90% 90%, var(--color-yellow-soft), transparent 40%),
+    #fff6f0;
+}
+
+.section--tinted-alt {
+  background:
+    radial-gradient(circle at 90% 10%, var(--color-caramel-soft), transparent 40%),
+    radial-gradient(circle at 10% 90%, var(--color-lilac-soft), transparent 45%),
+    #f8fbff;
+}
+
+.section__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-6);
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.section__lead {
+  color: var(--color-text-soft);
+  font-size: 1.1rem;
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  padding: 0.3em 0.95em;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+  background: var(--color-pink-soft);
+  border-radius: var(--radius-pill);
+}
+
+.eyebrow--light {
+  color: #fff;
+  background: rgb(255 255 255 / 0.2);
+}
+
+/* --- Animación de aparición (solo si hay JS, ver site.js) ------------------ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respeta a quien prefiere menos movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
